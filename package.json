@@ -1,0 +1,20 @@
+{
+  "name": "paperclip-mesh-runner",
+  "version": "0.1.0",
+  "description": "Run a Paperclip agent on any machine. A capability-aware HTTP-adapter runner that lets agents execute across a Tailscale mesh and report back to a central Paperclip server.",
+  "type": "module",
+  "scripts": {
+    "serve": "tsx src/cli/serve.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.4.0"
+  }
+}

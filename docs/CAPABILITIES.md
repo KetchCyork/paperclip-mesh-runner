@@ -1,0 +1,50 @@
+# Capabilities (executors)
+
+A **capability** is something this machine can do. Each is an *executor*: one file
+that default-exports an `Executor`. The runner picks an executor per task and only
+offers the ones listed in `RUNNER_CAPABILITIES`.
+
+## Built-in
+
+| Capability | What it does |
+| --- | --- |
+| `shell` | Runs a shell command locally and returns its output. |
+| `memory` | Queries the shared memory mesh (agent-memory-mesh) over the tailnet. |
+| `local-model` | Answers via a local model served by Ollama (private, free). |
+
+## Map capabilities to machines
+
+Set `RUNNER_CAPABILITIES` per node so Paperclip routes work to the right hardware:
+
+| Machine | Suggested capabilities |
+| --- | --- |
+| MacBook Pro 2026 (HQ) | `local-model,memory` (heavy private inference + the brain) |
+| MacBook Pro 2017 (Linux) | `shell,memory,render` (headless jobs, renders) |
+| Windows laptop (work) | `m365,motion,memory` (work connectors) |
+
+(`render`, `m365`, and `motion` are executors to be added next — see below.)
+
+## Add a new capability
+
+1. Create `src/executors/<name>.ts` that default-exports an `Executor`:
+
+```ts
+import type { Executor } from "./types.js";
+
+const mine: Executor = {
+  capability: "render",
+  description: "Render a Remotion video from a spec.",
+  async run(task, ctx) {
+    // ...do the work on this machine...
+    return { output: "rendered /path/to/video.mp4" };
+  },
+};
+export default mine;
+```
+
+2. Register it in `src/executors/registry.ts` (add to the `BUILTIN` array).
+3. Add the capability name to this node's `RUNNER_CAPABILITIES`.
+
+That's it — the node now advertises and can run the new capability. Side-effectful
+executors (anything that sends/posts/deletes) should require explicit operator
+configuration and keep this node's agent key narrowly scoped.
