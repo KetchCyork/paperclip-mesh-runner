@@ -1,60 +1,45 @@
-# paperclip-mesh-runner
+﻿# paperclip-mesh-runner
 
-Run a [Paperclip](https://github.com/paperclipai/paperclip) agent on **any
-machine**. This is a capability-aware HTTP-adapter runner: a central Paperclip
-server (on your always-on machine) wakes it over your Tailscale mesh, it executes
-work locally using whatever that machine is good at, and reports results — usage
-and cost included — back to Paperclip.
+`paperclip-mesh-runner` turns any machine into a remote capability node for a central Paperclip or Agent OS host.
 
-It's the piece that makes agents genuinely run **across** your computers, not just
-on one. Pair it with `agent-memory-mesh` so every node shares one brain.
+It runs on remote machines, advertises the capabilities available on that machine, accepts work over a secure mesh, executes it locally, and reports results back to the host.
 
-## How it fits
+## What this repo does
 
-```
-MacBook Pro 2026 (HQ)         MacBook Pro 2017 (Linux)      Windows laptop
-┌────────────────────┐        ┌────────────────────┐        ┌────────────────────┐
-│ Paperclip server   │  wake  │ paperclip-mesh-    │        │ paperclip-mesh-    │
-│  + memory brain    │───────▶│ runner             │        │ runner             │
-│                    │◀───────│  caps: shell,      │        │  caps: m365,motion │
-│  routes work by    │ report │        memory,     │        │        ,memory     │
-│  capability        │        │        render      │        │                    │
-└────────────────────┘        └────────────────────┘        └────────────────────┘
-        └──────────────── all over the Tailscale mesh ───────────────┘
-```
+- Runs a lightweight HTTP server that receives agent execution requests.
+- Supports capability-aware execution so each node declares what it can do.
+- Reports execution status and usage back to the central host.
+- Works over a secure private mesh such as Tailscale.
+- Can be extended to support remote memory/source ingestion nodes.
 
-## Quickstart (on each non-HQ machine)
+## Capabilities
+
+- Remote task execution for Paperclip agents.
+- Local execution of shell, memory, connector, or other skill workloads.
+- Mesh-aware node registration and health.
+- Integration point for source-aware remote nodes like OneDrive ingestion.
+
+## Installation
 
 ```bash
-cp .env.example .env     # set PAPERCLIP_API_URL, PAPERCLIP_API_KEY, capabilities
+cd paperclip-mesh-runner
+cp .env.example .env
 npm install
-npm run serve            # listens on :8378 for Paperclip wakes
+npm run serve
 ```
 
-Then in Paperclip, create an HTTP-adapter agent pointed at this node's
-`/invoke` endpoint (see `docs/PROTOCOL.md`), and give it the capabilities this
-node advertises (see `docs/CAPABILITIES.md`).
+Update `.env` with:
+- `PAPERCLIP_API_URL`
+- `PAPERCLIP_API_KEY`
+- node capabilities
 
-## What's verified
+Then configure your central host to call the runner's `/invoke` endpoint.
 
-The full loop is tested end-to-end against Paperclip's documented contract:
-a wake POST is accepted with 202, the matching executor runs locally, and the
-runner reports `succeeded`/`failed` (with usage/cost) to
-`/api/heartbeat-runs/{runId}/callback`.
+## Documentation
 
-## Make it yours (clean GitHub authoring history)
+- `docs/PROTOCOL.md` - runner invoke contract.
+- `docs/CAPABILITIES.md` - capability declaration format.
 
-Ships without git history so your first commit is yours:
+## Notes
 
-```bash
-git init
-git config user.name "Your Name"
-git config user.email "you@example.com"
-git add -A && git commit -m "Initial commit: paperclip mesh runner"
-git remote add origin git@github.com:<you>/paperclip-mesh-runner.git
-git push -u origin main
-```
-
-## License
-
-MIT (recommended) — add a LICENSE with your name.
+This repo is intended to work as part of a broader mesh-enabled Agent OS ecosystem with a shared memory brain and remote source ingestion.
