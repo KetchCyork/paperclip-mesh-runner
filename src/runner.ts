@@ -23,6 +23,8 @@ export class Runner {
       memoryUrl: cfg.memoryUrl,
       memoryApiKey: cfg.memoryApiKey,
       ollamaUrl: cfg.ollamaUrl,
+      m365TokenCachePath: cfg.m365TokenCachePath,
+      oneDriveWatchPath: cfg.oneDriveWatchPath,
     };
   }
 
