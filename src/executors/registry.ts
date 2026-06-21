@@ -9,8 +9,10 @@ import type { Executor, Task } from "./types.js";
 import shell from "./shell.js";
 import memory from "./memory.js";
 import localModel from "./local-model.js";
+import ingest from "./ingest.js";
+import connector from "./connector.js";
 
-const BUILTIN: Executor[] = [shell, memory, localModel];
+const BUILTIN: Executor[] = [shell, memory, localModel, ingest, connector];
 
 export class ExecutorRegistry {
   private byCap = new Map<string, Executor>();

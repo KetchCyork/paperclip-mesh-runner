@@ -15,9 +15,10 @@ It runs on remote machines, advertises the capabilities available on that machin
 ## Capabilities
 
 - Remote task execution for Paperclip agents.
-- Local execution of shell, memory, connector, or other skill workloads.
+- Local execution of shell, memory, local-model, ingest, and connector workloads.
 - Mesh-aware node registration and health.
-- Integration point for source-aware remote nodes like OneDrive ingestion.
+- `ingest` capability: indexes documents into the shared memory brain via the memory-mesh API.
+- `connector` capability: reports health of M365 auth, OneDrive folder mount, and memory mesh reachability.
 
 ## Installation
 
@@ -37,8 +38,9 @@ Then configure your central host to call the runner's `/invoke` endpoint.
 
 ## Documentation
 
-- `docs/PROTOCOL.md` - runner invoke contract.
-- `docs/CAPABILITIES.md` - capability declaration format.
+- `docs/PROTOCOL.md` — runner invoke contract (invoke endpoint, callback, auth).
+- `docs/CAPABILITIES.md` — capability declaration format and machine routing guide.
+- `docs/MEMORY-INGESTION.md` — cross-machine memory ingestion setup for the Windows node (`ingest` + `connector` capabilities).
 
 ## Notes
 

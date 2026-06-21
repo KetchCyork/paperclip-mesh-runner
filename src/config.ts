@@ -38,6 +38,10 @@ export interface RunnerConfig {
   memoryApiKey: string;
   /** Optional: Ollama endpoint for the `local-model` executor. */
   ollamaUrl: string;
+  /** Path to the MSAL token cache from the o365 plugin (used by connector executor). */
+  m365TokenCachePath: string;
+  /** Local OneDrive sync folder path (used by connector executor). */
+  oneDriveWatchPath: string;
 }
 
 export function loadConfig(): RunnerConfig {
@@ -57,5 +61,7 @@ export function loadConfig(): RunnerConfig {
     memoryUrl: env("MEMORY_URL"),
     memoryApiKey: env("MEMORY_API_KEY"),
     ollamaUrl: env("OLLAMA_URL", "http://localhost:11434"),
+    m365TokenCachePath: env("M365_TOKEN_CACHE_PATH"),
+    oneDriveWatchPath: env("ONEDRIVE_WATCH_PATH"),
   };
 }

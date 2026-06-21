@@ -43,6 +43,10 @@ export interface ExecutorContext {
   memoryUrl: string;
   memoryApiKey: string;
   ollamaUrl: string;
+  /** Path to the MSAL token cache file from the o365 plugin (for connector health check). */
+  m365TokenCachePath: string;
+  /** Local OneDrive sync folder path to watch for document ingestion. */
+  oneDriveWatchPath: string;
 }
 
 export interface Executor {
